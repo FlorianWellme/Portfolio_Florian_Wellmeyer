@@ -23,12 +23,12 @@
       <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span></button>
       <ul class="nav-links">
         <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
         <li><a href="#aquila">Aquila-6</a></li>
         <li><a href="#hmi">Qt HMI</a></li>
-        <li><a href="#experience">Experience</a></li>
         <li><a href="#projects">Projects</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#education">Education</a></li>
         <li><a href="#contact" class="nav-cta">Contact</a></li>
       </ul>
     </nav>
@@ -51,8 +51,8 @@
           <h1>Florian<span class="accent">Wellmeyer</span></h1>
           <p class="hero-role"><span id="typed">Robotics Engineer</span><span class="caret"></span></p>
           <p class="hero-text">
-            I build robots that work in the real world, and especially underwater: hardware, embedded software,
-            simulation and operator interfaces, from the first sketch to the field test.
+            I design, program and simulate robots: embedded C/C++, ROS2, Isaac Sim and robot arms.
+            My main focus is underwater robotics.
           </p>
           <div class="hero-actions">
             <a href="#aquila" class="btn btn-primary">Dive into Aquila-6 ↓</a>
@@ -66,13 +66,16 @@
           </div>
         </div>
 
-        <div class="sonar" aria-hidden="true">
-          <div class="sonar-sweep"></div>
-          <div class="sonar-blip" style="top:22%;left:64%"><span>AQUILA-6</span></div>
-          <div class="sonar-blip" style="top:68%;left:24%;animation-delay:1.3s"><span>UR3e</span></div>
-          <div class="sonar-blip" style="top:74%;left:70%;animation-delay:2.4s"><span>STM32</span></div>
-          <div class="sonar-blip" style="top:34%;left:18%;animation-delay:3.1s"><span>ROS2</span></div>
-          <div class="sonar-core">FW</div>
+        <div class="sonar-wrap">
+          <div class="sonar" id="sonar" role="group" aria-label="Robotics skills">
+            <div class="sonar-sweep" aria-hidden="true"></div>
+            <div class="sonar-core" aria-hidden="true">FW</div>
+          </div>
+          <div class="sonar-readout glass">
+            <span class="sonar-readout-label">Skill detected</span>
+            <strong id="sonarTitle">ROS2</strong>
+            <span id="sonarDetail">Gazebo, RViz, Nav2, SLAM, URDF</span>
+          </div>
         </div>
       </div>
       <p class="photo-credit">Photo: Laurent Ballesta, Anneaux du Cap Corse</p>
@@ -87,17 +90,19 @@
           <h2 class="section-title">From the circuit board <span class="accent">to the seabed</span></h2>
           <br>
           <p>
-            I'm a robotics engineer with hands-on experience across <strong>hardware, embedded software, simulation
-            and modern robotics</strong>, with a background in industrial automation as well. Today I develop
-            embedded C/C++ software for pilot helmet systems at <strong>Airbus Helicopters</strong>.
+            I'm a robotics engineer working across the whole robot: <strong>electronics, embedded software,
+            control, perception and simulation</strong>. At <strong>Airbus Helicopters</strong>, I write the C/C++
+            software of pilot helmet systems and test it on cockpit simulators. I bring the same method to my robots:
+            clear requirements, simulation first, then hardware.
           </p>
           <p>
-            My work so far covers haptic teleoperation of collaborative robots, ADAS validation for the Volkswagen
-            Group, real-time embedded control, computer vision and Qt interfaces. Marine robotics is what I care
-            about most: ROVs, AUVs and systems that have to stay reliable in harsh underwater conditions.
+            At InterDigital, I made a <strong>Universal Robots</strong> arm follow an operator's hand and send contact
+            forces back to it. For Bosch, I tested automated parking systems on Volkswagen Group vehicles. I have also built
+            mobile robots with ROS2 and STM32, vision-guided pick-and-place and autonomous navigation in simulation.
           </p>
           <p>
-            I like dynamic teams where innovation, collaboration and continuous learning drive the work.
+            Today, most of my personal work goes into <strong>marine robotics</strong>: I'm developing AQUILA-6,
+            an underwater inspection ROV, from its thruster layout to its training environment in Isaac Sim.
           </p>
         </div>
 
@@ -116,188 +121,12 @@
           </div>
           <div class="focus-item">
             <div class="focus-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M6 13l3-4 3 2 4-5"/></svg></div>
-            <div><h4>HMI &amp; HUD</h4><p>Real-time Qt/C++ interfaces for pilots and operators.</p></div>
+            <div><h4>Qt interfaces</h4><p>Real-time C++/Qt applications that display live sensor data.</p></div>
           </div>
           <div class="focus-item">
             <div class="focus-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20h6l2-5"/><path d="M12 15 9 9l5-4 4 4"/><circle cx="19" cy="10" r="2"/></svg></div>
-            <div><h4>Robot arms &amp; haptics</h4><p>UR3e, ABB, teleoperation with force feedback (MPEG Haptics).</p></div>
+            <div><h4>Robot arms &amp; haptics</h4><p>Universal Robots (UR3), ABB, teleoperation with force feedback (MPEG Haptics).</p></div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= FEATURED: AQUILA-6 ================= -->
-    <section class="section featured" id="aquila">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Featured project · 01</span>
-          <h2 class="section-title">Underwater inspection <span class="accent">ROV</span></h2>
-        </div>
-
-        <div class="featured-hero">
-          <div class="featured-visual hud-frame reveal">
-            <img src="images/projects/aquila/aquila_overview.jpg" alt="AQUILA-6 ROV overview: renders, dimensions and key features" data-lightbox>
-          </div>
-
-          <div class="reveal">
-            <span class="featured-tag">● IN DEVELOPMENT</span>
-            <h3 class="featured-title">AQUILA-6</h3>
-            <p class="featured-tagline">Inspect · Detect · Secure</p>
-            <p class="featured-desc">
-              A compact ROV with six thrusters for <strong>pipeline inspection</strong> and <strong>general port
-              inspection</strong>: hulls, quays and harbour infrastructure. Four vectored thrusters and two vertical
-              ones let it move in every direction. An HD camera, a thermal camera and gas detection cover inspection
-              work that is still mostly done by divers.
-            </p>
-            <div class="spec-grid">
-              <div class="spec"><strong>6</strong><span>Thrusters</span></div>
-              <div class="spec"><strong>300 m</strong><span>Target depth</span></div>
-              <div class="spec"><strong>6 h</strong><span>Autonomy</span></div>
-              <div class="spec"><strong>42 cm</strong><span>Length</span></div>
-            </div>
-            <div class="hero-actions" style="margin-top:0">
-              <button class="btn btn-primary" data-open-project="aquila">Full case study</button>
-              <a href="#hmi" class="btn btn-ghost">See the Qt HUD</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Tabs -->
-        <div class="aquila-tabs reveal">
-          <div class="tab-buttons" role="tablist">
-            <button class="tab-btn active" data-tab="t-concept">01 · Concept</button>
-            <button class="tab-btn" data-tab="t-hardware">02 · Hardware</button>
-            <button class="tab-btn" data-tab="t-propulsion">03 · Propulsion &amp; interfaces</button>
-            <button class="tab-btn" data-tab="t-sim">04 · Simulation &amp; AI</button>
-            <button class="tab-btn" data-tab="t-soft">05 · Software &amp; HUD</button>
-          </div>
-
-          <div class="tab-panel glass active" id="t-concept">
-            <div>
-              <h3>Concept &amp; missions</h3>
-              <ul>
-                <li>Compact design: 420 × 360 × 250 mm.</li>
-                <li>Six thrusters (four vectored, two vertical) for full 3D maneuverability.</li>
-                <li>HD and thermal cameras, gas detection (CH₄, H₂S) and integrated LED lighting.</li>
-                <li>Missions: hull, quay and port infrastructure inspection; non-destructive pipeline inspection in shallow water.</li>
-              </ul>
-              <div class="chips"><span class="chip">Port inspection</span><span class="chip">Pipelines</span><span class="chip">NDT</span></div>
-            </div>
-            <img src="images/projects/aquila/aquila_missions.jpg" alt="AQUILA-6 missions: port, pipeline, thermal and gas inspection" data-lightbox>
-          </div>
-
-          <div class="tab-panel glass" id="t-hardware">
-            <div>
-              <h3>Hardware architecture</h3>
-              <ul>
-                <li><b>Navigation:</b> IMU, GPS (at the surface) and depth sensor.</li>
-                <li><b>Perception:</b> camera for 3D mapping of the inspected structure, Blueprint Subsea M-Series sonars, LiDAR.</li>
-                <li><b>Propulsion:</b> six thrusters driven by ESCs.</li>
-                <li><b>Compute:</b> ESP32 for low-level control and a Raspberry Pi for high-level processing.</li>
-                <li><b>Mechanics:</b> modelled in CAD; high-capacity battery and an electronics module in the hull.</li>
-              </ul>
-              <div class="chips"><span class="chip">ESP32</span><span class="chip">Raspberry Pi</span><span class="chip">Sonar</span><span class="chip">LiDAR</span><span class="chip">IMU</span><span class="chip">ESC</span></div>
-            </div>
-            <img src="images/projects/aquila/aquila_plan.jpg" alt="AQUILA-6 technical drawing with thruster layout" data-lightbox>
-          </div>
-
-          <div class="tab-panel glass" id="t-propulsion">
-            <div>
-              <h3>Propulsion &amp; interfaces</h3>
-              <ul>
-                <li>Thrusters 1 to 4 are mounted at 45° in a vectored layout for surge, sway and yaw.</li>
-                <li>Thrusters 5 and 6, mid-body and vertical, handle heave, roll and depth hold.</li>
-                <li>ArduPilot for vehicle control and thrust mixing across the six thrusters.</li>
-                <li>Buses: PWM for the ESCs, CAN, UART, SPI and I²C for the sensors.</li>
-              </ul>
-              <div class="chips"><span class="chip">PWM</span><span class="chip">CAN</span><span class="chip">UART</span><span class="chip">SPI</span><span class="chip">I²C</span><span class="chip">ArduPilot</span></div>
-            </div>
-            <img src="images/projects/aquila/aquila_motors.png" class="contain" alt="AQUILA-6 thruster orientation diagram" data-lightbox>
-          </div>
-
-          <div class="tab-panel glass" id="t-sim">
-            <div>
-              <h3>Simulation &amp; reinforcement learning</h3>
-              <ul>
-                <li>URDF model of the vehicle, tested with ROS2, Gazebo and RViz.</li>
-                <li>Seafloor and pipeline scene built in Blender and exported to USD.</li>
-                <li><b>NVIDIA Isaac Sim</b> for realistic sensor simulation, then <b>Isaac Lab</b> to train control and inspection policies with reinforcement learning.</li>
-              </ul>
-              <div class="chips"><span class="chip">ROS2</span><span class="chip">Gazebo</span><span class="chip">RViz</span><span class="chip">URDF</span><span class="chip">Isaac Sim</span><span class="chip">Isaac Lab</span><span class="chip">RL</span></div>
-            </div>
-            <img src="images/projects/aquila/aquila_pipeline.jpg" alt="AQUILA-6 inspecting a subsea pipeline" data-lightbox>
-          </div>
-
-          <div class="tab-panel glass" id="t-soft">
-            <div>
-              <h3>Software &amp; pilot HUD</h3>
-              <ul>
-                <li>C++ and Python on board and on the surface.</li>
-                <li><b>Qt Creator HUD</b> (C++/Qt 6): heading tape, depth gauge, attitude, live map with track, 3D view of the ROV with per-thruster thrust, gas alarm.</li>
-                <li>HD/thermal video switching with a low-latency pipeline that drops late frames.</li>
-                <li>Telemetry over UDP or serial (ESP32), GPU rendering at up to 60 fps.</li>
-              </ul>
-              <div class="chips"><span class="chip">C++</span><span class="chip">Qt 6</span><span class="chip">Python</span><span class="chip">UDP / Serial</span></div>
-            </div>
-            <img src="images/projects/aquila/aquila_thermal.jpg" alt="Thermal analysis and gas detection view" data-lightbox>
-          </div>
-        </div>
-
-        <div class="aquila-gallery reveal">
-          <figure data-lightbox-src="images/projects/aquila/aquila_hero.jpg"><img src="images/projects/aquila/aquila_hero.jpg" alt="AQUILA-6 render" loading="lazy"><figcaption>Studio render</figcaption></figure>
-          <figure data-lightbox-src="images/projects/aquila/aquila_port.jpg"><img src="images/projects/aquila/aquila_port.jpg" alt="AQUILA-6 port inspection" loading="lazy"><figcaption>Port &amp; hull inspection</figcaption></figure>
-          <figure data-lightbox-src="images/projects/aquila/aquila_pipeline.jpg"><img src="images/projects/aquila/aquila_pipeline.jpg" alt="AQUILA-6 pipeline inspection" loading="lazy"><figcaption>Pipeline inspection</figcaption></figure>
-          <figure data-lightbox-src="images/projects/aquila/aquila_thermal.jpg"><img src="images/projects/aquila/aquila_thermal.jpg" alt="AQUILA-6 thermal and gas detection" loading="lazy"><figcaption>Thermal &amp; gas detection</figcaption></figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= Qt HMI ================= -->
-    <section class="section" id="hmi">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Featured project · 02</span>
-          <h2 class="section-title">Human–machine interfaces <span class="accent">in Qt</span></h2>
-          <p class="section-sub">Real-time C++/Qt applications that turn sensor data into something an operator, or an athlete, can read at a glance.</p>
-        </div>
-
-        <div class="hmi-grid">
-          <div class="hmi-screen reveal">
-            <div class="hmi-screen-bar"><i></i><i></i><i></i> TriggerPressure.exe <span>● LIVE</span></div>
-            <video controls muted loop playsinline preload="metadata">
-              <source src="images/projects/QtIHM_MontirSportif.mp4" type="video/mp4">
-              Your browser does not support the video tag.
-            </video>
-          </div>
-
-          <div class="hmi-info reveal">
-            <p class="hmi-client">FOR THE MONTIRSPORTIF ASSOCIATION</p>
-            <h3>TriggerPressure: shooting analysis HMI</h3>
-            <p>
-              A desktop application built with Qt Creator that helps sport shooters see what their hands do during a shot.
-              Sensors measure the <strong>pressure on the stock (grip)</strong> and on the trigger, and the HMI shows
-              them live and replays each shot.
-            </p>
-            <ul class="feature-list">
-              <li><span class="tick">✓</span><span><b>Grip and trigger pressure</b> (g) on custom gauges and a live time-series chart.</span></li>
-              <li><span class="tick">✓</span><span><b>Aim trajectory</b>: horizontal and vertical deviation plotted around the centre.</span></li>
-              <li><span class="tick">✓</span><span><b>Arm angle</b> widget and KPI cards that summarise each shot.</span></li>
-              <li><span class="tick">✓</span><span>Sensor tare, session timer and replay; the data-source interface accepts serial or BLE sensors.</span></li>
-            </ul>
-            <div class="chips">
-              <span class="chip">C++</span><span class="chip">Qt Widgets</span><span class="chip">QPainter custom widgets</span>
-              <span class="chip">Signals / Slots</span><span class="chip">Qt Creator</span><span class="chip">Real-time charts</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="hmi-secondary glass reveal">
-          <div class="focus-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="2"/></svg></div>
-          <div>
-            <h4>AQUILA-6 pilot HUD, also in Qt</h4>
-            <p>Full-screen pilot display: heading tape, depth ladder, artificial horizon, mini-map with track, 3D view of the ROV with live thrust on all six thrusters, HD/thermal picture-in-picture and gas alarms. Telemetry comes in over UDP or serial.</p>
-          </div>
-          <button class="btn btn-ghost" data-open-project="aquila">Read more</button>
         </div>
       </div>
     </section>
@@ -379,135 +208,65 @@
       </div>
     </section>
 
-    <!-- ================= PROJECTS ================= -->
-    <section class="section" id="projects">
+    <!-- ================= EDUCATION ================= -->
+    <section class="section" id="education">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">Work</span>
-          <h2 class="section-title">All <span class="accent">projects</span></h2>
-          <p class="section-sub">Click a card to open the full write-up, with diagrams and videos.</p>
+          <span class="eyebrow">Background</span>
+          <h2 class="section-title">Education &amp; <span class="accent">languages</span></h2>
         </div>
 
-        <div class="filters reveal">
-          <button class="tab-btn active" data-filter="all">All</button>
-          <button class="tab-btn" data-filter="marine">Marine</button>
-          <button class="tab-btn" data-filter="embedded">Embedded</button>
-          <button class="tab-btn" data-filter="ros">ROS &amp; Simulation</button>
-          <button class="tab-btn" data-filter="hmi">HMI / Qt</button>
-          <button class="tab-btn" data-filter="arm">Robot arms</button>
-          <button class="tab-btn" data-filter="ai">AI &amp; Vision</button>
-        </div>
-
-        <div class="projects-grid">
-          <article class="project-card glass" data-project="aquila" data-cat="marine embedded ros hmi ai">
-            <div class="project-thumb"><img src="images/projects/aquila/aquila_port.jpg" alt="AQUILA-6 ROV" loading="lazy"><span class="badge wip">IN DEVELOPMENT</span></div>
-            <div class="project-body">
-              <h3>AQUILA-6 · Inspection ROV</h3>
-              <p>Six-thruster ROV for port and pipeline inspection, with Isaac Sim/Lab RL and a Qt pilot HUD.</p>
-              <div class="chips"><span class="chip">ROS2</span><span class="chip">Isaac Lab</span><span class="chip">ESP32</span><span class="chip">Qt</span></div>
-              <span class="project-more">OPEN CASE STUDY →</span>
+        <div class="edu-grid">
+          <div class="edu-list">
+            <div class="edu-item glass reveal">
+              <img src="images/schools/enib.png" alt="ENIB / INP Bretagne">
+              <div>
+                <span class="tl-date">2020 – 2025</span>
+                <h3>Engineering Degree, <a href="https://www.enib.fr" target="_blank" rel="noopener">INP Bretagne (ENIB)</a></h3>
+                <p>Robotics, autonomous mobile robotics, embedded systems, mechatronics, VR and haptics.</p>
+              </div>
             </div>
-          </article>
-
-          <article class="project-card glass" data-project="montir" data-cat="hmi embedded">
-            <div class="project-thumb"><video src="images/projects/QtIHM_MontirSportif.mp4#t=4" muted playsinline preload="metadata"></video><span class="badge">QT · C++</span></div>
-            <div class="project-body">
-              <h3>TriggerPressure · MontirSportif</h3>
-              <p>Qt HMI showing stock and trigger pressure, aim trajectory and arm angle for sport shooters.</p>
-              <div class="chips"><span class="chip">C++</span><span class="chip">Qt Widgets</span><span class="chip">Sensors</span></div>
-              <span class="project-more">OPEN CASE STUDY →</span>
+            <div class="edu-item glass reveal">
+              <img src="images/schools/ubo.png" alt="UBO">
+              <div>
+                <span class="tl-date">2023 – 2025</span>
+                <h3>MBA, Business Management &amp; Administration</h3>
+                <p><a href="https://www.univ-brest.fr" target="_blank" rel="noopener">University of Western Brittany (UBO)</a></p>
+              </div>
             </div>
-          </article>
-
-          <article class="project-card glass" data-project="haptic" data-cat="arm">
-            <div class="project-thumb"><img src="images/projects/hapticrobot.png" alt="Haptic robot control" loading="lazy"><span class="badge">INTERDIGITAL</span></div>
-            <div class="project-body">
-              <h3>Haptic Robot Teleoperation</h3>
-              <p>UR3e teleoperated with a Geomagic Touch, streamed with the MPEG Haptics standard, with force feedback.</p>
-              <div class="chips"><span class="chip">C++</span><span class="chip">RTDE</span><span class="chip">Unity</span></div>
-              <span class="project-more">OPEN CASE STUDY →</span>
+            <div class="edu-item glass reveal">
+              <img src="images/schools/uis.png" alt="University of Stavanger">
+              <div>
+                <span class="tl-date">2023 · 6 months</span>
+                <h3>Erasmus semester</h3>
+                <p><a href="https://www.uis.no" target="_blank" rel="noopener">University of Stavanger (UiS)</a>, Norway</p>
+              </div>
             </div>
-          </article>
-
-          <article class="project-card glass" data-project="guidance" data-cat="marine embedded ros">
-            <div class="project-thumb"><img src="images/projects/Rocket.png" alt="Guidance and AUV navigation" loading="lazy"><span class="badge wip">IN PROGRESS</span></div>
-            <div class="project-body">
-              <h3>Guidance → AUV Navigation</h3>
-              <p>IMU and a Kalman filter on Arduino, a FastAPI dashboard, waypoint navigation, then a ROS2/Gazebo AUV.</p>
-              <div class="chips"><span class="chip">Kalman</span><span class="chip">FastAPI</span><span class="chip">ROS2</span></div>
-              <span class="project-more">OPEN CASE STUDY →</span>
+            <div class="edu-item glass reveal">
+              <img src="images/schools/vallot.png" alt="Joseph Vallot High School">
+              <div>
+                <span class="tl-date">2020</span>
+                <h3>Baccalaureate</h3>
+                <p>Joseph Vallot High School</p>
+              </div>
             </div>
-          </article>
+          </div>
 
-          <article class="project-card glass" data-project="reefpulse" data-cat="marine ai">
-            <div class="project-thumb"><img src="images/projects/reefpulseinstallation.png" alt="Reef Pulse" loading="lazy"><span class="badge">REEFPULSE</span></div>
-            <div class="project-body">
-              <h3>Underwater Sound Classification</h3>
-              <p>ML pipeline that classifies marine species from reef audio, with an energy-aware model choice.</p>
-              <div class="chips"><span class="chip">Python</span><span class="chip">ML</span><span class="chip">Bioacoustics</span></div>
-              <span class="project-more">OPEN CASE STUDY →</span>
+          <div class="side-stack">
+            <div class="lang-card glass reveal">
+              <h3>Languages</h3>
+              <div class="lang"><div class="lang-row">French <span>Native</span></div><div class="lang-bar"><i data-level="100"></i></div></div>
+              <div class="lang"><div class="lang-row">English <span>B2 · TOEIC</span></div><div class="lang-bar"><i data-level="72"></i></div></div>
+              <div class="lang"><div class="lang-row">German <span>B1</span></div><div class="lang-bar"><i data-level="55"></i></div></div>
+              <div class="lang"><div class="lang-row">Arabic (Lebanese) <span>Beginner</span></div><div class="lang-bar"><i data-level="20"></i></div></div>
             </div>
-          </article>
 
-          <article class="project-card glass" data-project="autonomous" data-cat="embedded ros ai">
-            <div class="project-thumb"><img src="images/projects/robotros2.png" alt="Autonomous robot" loading="lazy"></div>
-            <div class="project-body">
-              <h3>Autonomous Mobile Robot</h3>
-              <p>STM32 and Raspberry Pi over ROS2, with manual, obstacle-avoidance and colour-tracking modes.</p>
-              <div class="chips"><span class="chip">STM32</span><span class="chip">ROS2</span><span class="chip">OpenCV</span></div>
-              <span class="project-more">OPEN CASE STUDY →</span>
+            <div class="training-card glass reveal">
+              <h3>Training &amp; certifications</h3>
+              <p><strong style="color:var(--text)">Programming for Robotics: ROS</strong><br>ETH Zurich (self-study)</p>
+              <button class="btn btn-ghost" data-open-formation="ros_eth">Details</button>
             </div>
-          </article>
-
-          <article class="project-card glass" data-project="ros_gazebo" data-cat="ros">
-            <div class="project-thumb"><img src="images/projects/gazebo_rviz_urdf.png" alt="ROS2 and Gazebo" loading="lazy"></div>
-            <div class="project-body">
-              <h3>ROS2 &amp; Gazebo</h3>
-              <p>URDF modelling, LiDAR differential-drive robot, SLAM and Nav2 autonomous navigation.</p>
-              <div class="chips"><span class="chip">ROS2</span><span class="chip">Gazebo</span><span class="chip">Nav2</span></div>
-              <span class="project-more">OPEN CASE STUDY →</span>
-            </div>
-          </article>
-
-          <article class="project-card glass" data-project="ultrasonic" data-cat="embedded ros">
-            <div class="project-thumb"><img src="images/projects/ultrasoniclidar.png" alt="Ultrasonic LiDAR" loading="lazy"></div>
-            <div class="project-body">
-              <h3>Ultrasonic LiDAR</h3>
-              <p>HC-SR04 sensor on a servo, Arduino Mega, Raspberry Pi bridge to ROS2 and RViz mapping.</p>
-              <div class="chips"><span class="chip">Arduino</span><span class="chip">ROS2</span><span class="chip">RViz</span></div>
-              <span class="project-more">OPEN CASE STUDY →</span>
-            </div>
-          </article>
-
-          <article class="project-card glass" data-project="pickplace" data-cat="arm ai">
-            <div class="project-thumb"><img src="images/projects/abbpresentation.png" alt="ABB pick and place" loading="lazy"></div>
-            <div class="project-body">
-              <h3>Pick-and-Place · ABB Robot</h3>
-              <p>QR-code object detection in Python and OpenCV, motion programmed in RobotStudio (RAPID).</p>
-              <div class="chips"><span class="chip">RobotStudio</span><span class="chip">OpenCV</span><span class="chip">PLC</span></div>
-              <span class="project-more">OPEN CASE STUDY →</span>
-            </div>
-          </article>
-
-          <article class="project-card glass" data-project="sensor" data-cat="embedded">
-            <div class="project-thumb"><img src="images/projects/reseaucapteur.png" alt="CAN sensor network" loading="lazy"></div>
-            <div class="project-body">
-              <h3>CAN Bus Sensor Network</h3>
-              <p>STM32 nodes (IMU, environmental sensors, Dynamixel motor) sending data over a CAN bus.</p>
-              <div class="chips"><span class="chip">STM32</span><span class="chip">CAN</span><span class="chip">I²C</span></div>
-              <span class="project-more">OPEN CASE STUDY →</span>
-            </div>
-          </article>
-
-          <article class="project-card glass" data-project="mocap" data-cat="hmi">
-            <div class="project-thumb"><img src="images/projects/mc.png" alt="Motion capture in Unity" loading="lazy"></div>
-            <div class="project-body">
-              <h3>Motion Capture · Unity</h3>
-              <p>Motion-capture data driving a humanoid rig through C# scripts.</p>
-              <div class="chips"><span class="chip">Unity</span><span class="chip">C#</span></div>
-              <span class="project-more">OPEN CASE STUDY →</span>
-            </div>
-          </article>
+          </div>
         </div>
       </div>
     </section>
@@ -597,10 +356,6 @@
               <span class="chip">QML</span>
               <span class="chip">QPainter custom widgets</span>
               <span class="chip">Signals / Slots</span>
-              <span class="chip">QOpenGLWidget</span>
-              <span class="chip">Qt Multimedia</span>
-              <span class="chip">Qt Serial Port</span>
-              <span class="chip">HUD design</span>
             </div>
           </div>
 
@@ -616,7 +371,6 @@
               <span class="chip">CAN bus</span>
               <span class="chip">PWM</span>
               <span class="chip">TCP/IP</span>
-              <span class="chip">UDP</span>
               <span class="chip">Ethernet</span>
               <span class="chip">Serial</span>
             </div>
@@ -663,65 +417,214 @@
       </div>
     </section>
 
-    <!-- ================= EDUCATION ================= -->
-    <section class="section" id="education">
+    <!-- ================= FEATURED: AQUILA-6 ================= -->
+    <section class="section featured" id="aquila">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">Background</span>
-          <h2 class="section-title">Education &amp; <span class="accent">languages</span></h2>
+          <span class="eyebrow">Featured project · 01</span>
+          <h2 class="section-title">Underwater inspection <span class="accent">ROV</span></h2>
         </div>
 
-        <div class="edu-grid">
-          <div class="edu-list">
-            <div class="edu-item glass reveal">
-              <img src="images/schools/enib.png" alt="ENIB / INP Bretagne">
-              <div>
-                <span class="tl-date">2020 – 2025</span>
-                <h3>Engineering Degree, <a href="https://www.enib.fr" target="_blank" rel="noopener">INP Bretagne (ENIB)</a></h3>
-                <p>Robotics, autonomous mobile robotics, embedded systems, mechatronics, VR and haptics.</p>
-              </div>
-            </div>
-            <div class="edu-item glass reveal">
-              <img src="images/schools/ubo.png" alt="UBO">
-              <div>
-                <span class="tl-date">2023 – 2025</span>
-                <h3>MBA, Business Management &amp; Administration</h3>
-                <p><a href="https://www.univ-brest.fr" target="_blank" rel="noopener">University of Western Brittany (UBO)</a></p>
-              </div>
-            </div>
-            <div class="edu-item glass reveal">
-              <img src="images/schools/uis.png" alt="University of Stavanger">
-              <div>
-                <span class="tl-date">2023 · 6 months</span>
-                <h3>Erasmus semester</h3>
-                <p><a href="https://www.uis.no" target="_blank" rel="noopener">University of Stavanger (UiS)</a>, Norway</p>
-              </div>
-            </div>
-            <div class="edu-item glass reveal">
-              <img src="images/schools/vallot.png" alt="Joseph Vallot High School">
-              <div>
-                <span class="tl-date">2020</span>
-                <h3>Baccalaureate</h3>
-                <p>Joseph Vallot High School</p>
-              </div>
-            </div>
+        <div class="featured-hero">
+          <div class="featured-visual hud-frame reveal">
+            <img src="images/projects/aquila/aquila_port.jpg" alt="AQUILA-6 concept render: inspecting a quay wall" data-lightbox>
           </div>
 
-          <div class="side-stack">
-            <div class="lang-card glass reveal">
-              <h3>Languages</h3>
-              <div class="lang"><div class="lang-row">French <span>Native</span></div><div class="lang-bar"><i data-level="100"></i></div></div>
-              <div class="lang"><div class="lang-row">English <span>B2 · TOEIC</span></div><div class="lang-bar"><i data-level="72"></i></div></div>
-              <div class="lang"><div class="lang-row">German <span>B1</span></div><div class="lang-bar"><i data-level="55"></i></div></div>
-              <div class="lang"><div class="lang-row">Arabic (Lebanese) <span>Beginner</span></div><div class="lang-bar"><i data-level="20"></i></div></div>
+          <div class="reveal">
+            <span class="featured-tag">● IN DEVELOPMENT</span>
+            <h3 class="featured-title">AQUILA-6</h3>
+            <p class="featured-tagline">Inspect · Map · Model</p>
+            <p class="featured-desc">
+              A compact ROV with six thrusters for <strong>pipeline inspection</strong> and <strong>general port
+              inspection</strong>: hulls, quays and harbour infrastructure. Its camera footage is meant to feed a
+              <strong>photogrammetry</strong> pipeline that rebuilds the inspected structure as a <strong>3D model</strong>.
+            </p>
+            <div class="spec-grid">
+              <div class="spec"><strong>6</strong><span>Thrusters</span></div>
+              <div class="spec"><strong>3D</strong><span>Photo&shy;grammetry</span></div>
+              <div class="spec"><strong>ROS2</strong><span>Control</span></div>
+              <div class="spec"><strong>Isaac</strong><span>Simulation</span></div>
             </div>
+            <button class="btn btn-primary" data-open-project="aquila">Project details</button>
+          </div>
+        </div>
 
-            <div class="training-card glass reveal">
-              <h3>Training &amp; certifications</h3>
-              <p><strong style="color:var(--text)">Programming for Robotics: ROS</strong><br>ETH Zurich (self-study)</p>
-              <button class="btn btn-ghost" data-open-formation="ros_eth">Details</button>
+        <div class="aquila-block glass reveal">
+          <div>
+            <h3>Simulation and training in Isaac Sim</h3>
+            <p>
+              The six-thruster model runs in <strong>NVIDIA Isaac Sim</strong> next to the pipeline it has to inspect.
+              Commands arrive through a ROS2 subscriber and a Python script node. This setup is the basis for training the
+              ROV with reinforcement learning in <strong>Isaac Lab</strong>.
+            </p>
+            <div class="chips"><span class="chip">Isaac Sim</span><span class="chip">Isaac Lab</span><span class="chip">ROS2</span><span class="chip">Reinforcement Learning</span></div>
+          </div>
+          <img src="images/projects/aquila/isaacsim_rov.jpg" alt="Isaac Sim: six-thruster ROV model beside a pipeline, with its ROS2 action graph" loading="lazy" data-lightbox>
+        </div>
+
+        <div class="aquila-env reveal">
+          <h3>A marine environment rebuilt in 3D</h3>
+          <p>A seabed to practise inspection on, with a pipeline and its valve station, a storage tank, a shipwreck and a coral reef.</p>
+          <div class="aquila-gallery">
+            <figure data-lightbox-src="images/projects/aquila/env_overview.jpg"><img src="images/projects/aquila/env_overview.jpg" alt="Full seabed scene with pipeline, reef, wreck and tank" loading="lazy"><figcaption>Full seabed scene</figcaption></figure>
+            <figure data-lightbox-src="images/projects/aquila/env_valve.jpg"><img src="images/projects/aquila/env_valve.jpg" alt="Pipeline valve station under a yellow protective frame" loading="lazy"><figcaption>Pipeline valve station</figcaption></figure>
+            <figure data-lightbox-src="images/projects/aquila/env_tank.jpg"><img src="images/projects/aquila/env_tank.jpg" alt="Corroded storage tank covered in algae" loading="lazy"><figcaption>Storage tank</figcaption></figure>
+            <figure data-lightbox-src="images/projects/aquila/env_wreck.jpg"><img src="images/projects/aquila/env_wreck.jpg" alt="Rusted shipwreck covered in algae" loading="lazy"><figcaption>Shipwreck</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Qt HMI ================= -->
+    <section class="section" id="hmi">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Featured project · 02</span>
+          <h2 class="section-title">Human–machine interfaces <span class="accent">in Qt</span></h2>
+          <p class="section-sub">Real-time C++/Qt applications that turn sensor data into something an operator, or an athlete, can read at a glance.</p>
+        </div>
+
+        <div class="hmi-grid">
+          <div class="hmi-screen reveal">
+            <div class="hmi-screen-bar"><i></i><i></i><i></i> TriggerPressure.exe <span>● LIVE</span></div>
+            <video controls muted loop playsinline preload="metadata">
+              <source src="images/projects/QtIHM_MontirSportif.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+          </div>
+
+          <div class="hmi-info reveal">
+            <p class="hmi-client">FOR THE MONTIRSPORTIF ASSOCIATION</p>
+            <h3>TriggerPressure: shooting analysis HMI</h3>
+            <p>
+              A desktop application built with Qt Creator that helps sport shooters see what their hands do during a shot.
+              Sensors measure the <strong>pressure on the stock (grip)</strong> and on the trigger, and the HMI shows
+              them live and replays each shot.
+            </p>
+            <ul class="feature-list">
+              <li><span class="tick">✓</span><span><b>Grip and trigger pressure</b> (g) on custom gauges and a live time-series chart.</span></li>
+              <li><span class="tick">✓</span><span><b>Aim trajectory</b>: horizontal and vertical deviation plotted around the centre.</span></li>
+              <li><span class="tick">✓</span><span><b>Arm angle</b> widget and KPI cards that summarise each shot.</span></li>
+              <li><span class="tick">✓</span><span>Sensor tare, session timer and replay; the data-source interface accepts serial or BLE sensors.</span></li>
+            </ul>
+            <div class="chips">
+              <span class="chip">C++</span><span class="chip">Qt Widgets</span><span class="chip">QPainter custom widgets</span>
+              <span class="chip">Signals / Slots</span><span class="chip">Qt Creator</span><span class="chip">Real-time charts</span>
             </div>
           </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= PROJECTS ================= -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Work</span>
+          <h2 class="section-title">Other <span class="accent">projects</span></h2>
+          <p class="section-sub">Click a card to open the full write-up, with diagrams and videos.</p>
+        </div>
+
+        <div class="filters reveal">
+          <button class="tab-btn active" data-filter="all">All</button>
+          <button class="tab-btn" data-filter="marine">Marine</button>
+          <button class="tab-btn" data-filter="embedded">Embedded</button>
+          <button class="tab-btn" data-filter="ros">ROS &amp; Simulation</button>
+          <button class="tab-btn" data-filter="arm">Robot arms</button>
+          <button class="tab-btn" data-filter="ai">AI &amp; Vision</button>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card glass" data-project="haptic" data-cat="arm">
+            <div class="project-thumb"><img src="images/projects/hapticrobot.png" alt="Haptic robot control" loading="lazy"><span class="badge">INTERDIGITAL</span></div>
+            <div class="project-body">
+              <h3>Haptic Robot Teleoperation</h3>
+              <p>UR3e teleoperated with a Geomagic Touch, streamed with the MPEG Haptics standard, with force feedback.</p>
+              <div class="chips"><span class="chip">C++</span><span class="chip">RTDE</span><span class="chip">Unity</span></div>
+              <span class="project-more">OPEN CASE STUDY →</span>
+            </div>
+          </article>
+
+          <article class="project-card glass" data-project="guidance" data-cat="marine embedded ros">
+            <div class="project-thumb"><img src="images/projects/Rocket.png" alt="Guidance and AUV navigation" loading="lazy"><span class="badge wip">IN PROGRESS</span></div>
+            <div class="project-body">
+              <h3>Guidance → AUV Navigation</h3>
+              <p>IMU and a Kalman filter on Arduino, a FastAPI dashboard, waypoint navigation, then a ROS2/Gazebo AUV.</p>
+              <div class="chips"><span class="chip">Kalman</span><span class="chip">FastAPI</span><span class="chip">ROS2</span></div>
+              <span class="project-more">OPEN CASE STUDY →</span>
+            </div>
+          </article>
+
+          <article class="project-card glass" data-project="reefpulse" data-cat="marine ai">
+            <div class="project-thumb"><img src="images/projects/reefpulseinstallation.png" alt="Reef Pulse" loading="lazy"><span class="badge">REEFPULSE</span></div>
+            <div class="project-body">
+              <h3>Underwater Sound Classification</h3>
+              <p>ML pipeline that classifies marine species from reef audio, with an energy-aware model choice.</p>
+              <div class="chips"><span class="chip">Python</span><span class="chip">ML</span><span class="chip">Bioacoustics</span></div>
+              <span class="project-more">OPEN CASE STUDY →</span>
+            </div>
+          </article>
+
+          <article class="project-card glass" data-project="autonomous" data-cat="embedded ros ai">
+            <div class="project-thumb"><img src="images/projects/robotros2.png" alt="Autonomous robot" loading="lazy"></div>
+            <div class="project-body">
+              <h3>Autonomous Mobile Robot</h3>
+              <p>STM32 and Raspberry Pi over ROS2, with manual, obstacle-avoidance and colour-tracking modes.</p>
+              <div class="chips"><span class="chip">STM32</span><span class="chip">ROS2</span><span class="chip">OpenCV</span></div>
+              <span class="project-more">OPEN CASE STUDY →</span>
+            </div>
+          </article>
+
+          <article class="project-card glass" data-project="ros_gazebo" data-cat="ros">
+            <div class="project-thumb"><img src="images/projects/gazebo_rviz_urdf.png" alt="ROS2 and Gazebo" loading="lazy"></div>
+            <div class="project-body">
+              <h3>ROS2 &amp; Gazebo</h3>
+              <p>URDF modelling, LiDAR differential-drive robot, SLAM and Nav2 autonomous navigation.</p>
+              <div class="chips"><span class="chip">ROS2</span><span class="chip">Gazebo</span><span class="chip">Nav2</span></div>
+              <span class="project-more">OPEN CASE STUDY →</span>
+            </div>
+          </article>
+
+          <article class="project-card glass" data-project="ultrasonic" data-cat="embedded ros">
+            <div class="project-thumb"><img src="images/projects/ultrasoniclidar.png" alt="Ultrasonic LiDAR" loading="lazy"></div>
+            <div class="project-body">
+              <h3>Ultrasonic LiDAR</h3>
+              <p>HC-SR04 sensor on a servo, Arduino Mega, Raspberry Pi bridge to ROS2 and RViz mapping.</p>
+              <div class="chips"><span class="chip">Arduino</span><span class="chip">ROS2</span><span class="chip">RViz</span></div>
+              <span class="project-more">OPEN CASE STUDY →</span>
+            </div>
+          </article>
+
+          <article class="project-card glass" data-project="pickplace" data-cat="arm ai">
+            <div class="project-thumb"><img src="images/projects/abbpresentation.png" alt="ABB pick and place" loading="lazy"></div>
+            <div class="project-body">
+              <h3>Pick-and-Place · ABB Robot</h3>
+              <p>QR-code object detection in Python and OpenCV, motion programmed in RobotStudio (RAPID).</p>
+              <div class="chips"><span class="chip">RobotStudio</span><span class="chip">OpenCV</span><span class="chip">PLC</span></div>
+              <span class="project-more">OPEN CASE STUDY →</span>
+            </div>
+          </article>
+
+          <article class="project-card glass" data-project="sensor" data-cat="embedded">
+            <div class="project-thumb"><img src="images/projects/reseaucapteur.png" alt="CAN sensor network" loading="lazy"></div>
+            <div class="project-body">
+              <h3>CAN Bus Sensor Network</h3>
+              <p>STM32 nodes (IMU, environmental sensors, Dynamixel motor) sending data over a CAN bus.</p>
+              <div class="chips"><span class="chip">STM32</span><span class="chip">CAN</span><span class="chip">I²C</span></div>
+              <span class="project-more">OPEN CASE STUDY →</span>
+            </div>
+          </article>
+
+          <article class="project-card glass" data-project="mocap" data-cat="ros">
+            <div class="project-thumb"><img src="images/projects/mc.png" alt="Motion capture in Unity" loading="lazy"></div>
+            <div class="project-body">
+              <h3>Motion Capture · Unity</h3>
+              <p>Motion-capture data driving a humanoid rig through C# scripts.</p>
+              <div class="chips"><span class="chip">Unity</span><span class="chip">C#</span></div>
+              <span class="project-more">OPEN CASE STUDY →</span>
+            </div>
+          </article>
         </div>
       </div>
     </section>

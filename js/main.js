@@ -22,7 +22,7 @@ document.addEventListener("DOMContentLoaded", () => {
   /* ---------- Depth gauge + background darkening ---------- */
   const marker = document.querySelector(".depth-marker");
   const depthValue = document.querySelector(".depth-value");
-  const MAX_DEPTH = 300; // metres, AQUILA-6 rated depth
+  const MAX_DEPTH = 300; // metres shown at the bottom of the page
 
   const onScroll = () => {
     const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -63,7 +63,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* ---------- Typed role ---------- */
   const typed = document.getElementById("typed");
-  const roles = ["Robotics Engineer", "Embedded C/C++ Developer", "Marine Robotics Enthusiast", "Qt HMI Developer", "ROS2 & Simulation"];
+  const roles = ["Robotics Engineer", "Embedded C/C++ Developer", "Marine Robotics Enthusiast", "ROS2 & Simulation"];
   if (typed && !reduceMotion) {
     let r = 0, c = roles[0].length, deleting = true;
     const tick = () => {
@@ -138,16 +138,56 @@ document.addEventListener("DOMContentLoaded", () => {
     draw();
   }
 
-  /* ---------- Aquila tabs ---------- */
-  document.querySelectorAll(".aquila-tabs .tab-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const wrap = btn.closest(".aquila-tabs");
-      wrap.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      wrap.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
-      btn.classList.add("active");
-      document.getElementById(btn.dataset.tab).classList.add("active");
-    });
+  /* ---------- Skill sonar ---------- */
+  // angle: degrees clockwise from the top, radius: % of the sonar radius
+  const skills = [
+    { name: "ROS2", angle: 28, radius: 66, detail: "Gazebo, RViz, Nav2, SLAM, URDF" },
+    { name: "Isaac Sim", angle: 72, radius: 64, detail: "Isaac Lab, reinforcement learning, CoppeliaSim" },
+    { name: "Vision", angle: 118, radius: 66, detail: "OpenCV, object detection and tracking in Python" },
+    { name: "Robot arms", angle: 160, radius: 68, detail: "Universal Robots (RTDE, Polyscope), ABB RobotStudio" },
+    { name: "Haptics", angle: 204, radius: 66, detail: "Teleoperation with force feedback, MPEG Haptics" },
+    { name: "Embedded", angle: 248, radius: 62, detail: "C/C++ on STM32, ESP32, Arduino; CAN, SPI, I²C, UART" },
+    { name: "Sensors", angle: 290, radius: 64, detail: "IMU, sonar, LiDAR, GPS, depth, Kalman filter" },
+    { name: "ROV / AUV", angle: 332, radius: 68, detail: "Thruster layout, ArduPilot, underwater navigation" }
+  ];
+  const sonar = document.getElementById("sonar");
+  const sweep = sonar.querySelector(".sonar-sweep");
+  const sonarTitle = document.getElementById("sonarTitle");
+  const sonarDetail = document.getElementById("sonarDetail");
+  let hovering = false;
+
+  const showSkill = skill => {
+    skills.forEach(s => s.el.classList.toggle("active", s === skill));
+    sonarTitle.textContent = skill.name;
+    sonarDetail.textContent = skill.detail;
+  };
+  skills.forEach(skill => {
+    const rad = skill.angle * Math.PI / 180;
+    const el = document.createElement("button");
+    el.type = "button";
+    el.className = "sonar-blip";
+    el.textContent = skill.name;
+    el.style.left = `${50 + Math.sin(rad) * skill.radius / 2}%`;
+    el.style.top = `${50 - Math.cos(rad) * skill.radius / 2}%`;
+    ["mouseenter", "focus", "click"].forEach(ev => el.addEventListener(ev, () => { hovering = true; showSkill(skill); }));
+    ["mouseleave", "blur"].forEach(ev => el.addEventListener(ev, () => { hovering = false; }));
+    skill.el = el;
+    sonar.appendChild(el);
   });
+  showSkill(skills[0]);
+
+  if (!reduceMotion) {
+    const PERIOD = 16000; // ms per turn: about 2 s to read each skill
+    let last = skills[0];
+    const turn = now => {
+      const angle = (now % PERIOD) / PERIOD * 360;
+      sweep.style.transform = `rotate(${angle}deg)`;
+      const current = skills.filter(s => s.angle <= angle).pop() || skills[skills.length - 1];
+      if (current !== last && !hovering) { last = current; showSkill(current); }
+      requestAnimationFrame(turn);
+    };
+    requestAnimationFrame(turn);
+  }
 
   /* ---------- Project filters ---------- */
   const cards = document.querySelectorAll(".project-card");

@@ -6,101 +6,56 @@ window.projectDetails = {
     <h3>AQUILA-6: Underwater Inspection ROV</h3>
 
     <div class="popup-image-gallery">
-      <img src="images/projects/aquila/aquila_overview.jpg" alt="AQUILA-6 overview" class="popup-image">
-      <p class="img-caption">fig.1) AQUILA-6 concept: renders, overall dimensions and key features.</p>
+      <img src="images/projects/aquila/aquila_hero.jpg" alt="AQUILA-6 concept render" class="popup-image">
+      <p class="img-caption">fig.1) Concept render.</p>
     </div>
 
     <h4 class="popup-section-title">Objective</h4>
     <p>
-      <strong>AQUILA-6</strong> is a compact <strong>six-thruster ROV</strong> designed for <strong>pipeline inspection</strong>
-      and <strong>general port inspection</strong>. The aim is a vehicle small enough to deploy quickly, stable enough
-      to hold position against a hull or a quay wall, and equipped to bring back usable data:
-      video, thermal images, gas readings and a 3D map of the inspected structure.
+      <strong>AQUILA-6</strong> is a compact six-thruster ROV for <strong>pipeline inspection</strong> and
+      <strong>general port inspection</strong>: hulls, quays and port infrastructure. The project is in development,
+      with the current work focused on simulation.
     </p>
 
-    <h4 class="popup-section-title">Concept</h4>
-    <ul>
-      <li><strong>Compact architecture:</strong> 420 × 360 × 250 mm.</li>
-      <li><strong>Six thrusters:</strong> four vectored horizontal thrusters plus two vertical ones, for multidirectional maneuverability.</li>
-      <li><strong>Payload:</strong> HD camera, thermal camera, gas detection (CH₄, H₂S…) and integrated LED lighting.</li>
-      <li><strong>Target specs:</strong> up to 300 m depth (standard version), up to 6 h autonomy, wired or optional wireless link.</li>
-    </ul>
-
-    <h4 class="popup-section-title">Missions</h4>
+    <h4 class="popup-section-title">Simulation and training in Isaac Sim</h4>
     <div class="popup-image-gallery">
-      <img src="images/projects/aquila/aquila_missions.jpg" alt="AQUILA-6 missions" class="popup-image">
-      <p class="img-caption">fig.2) Target missions: port and hull inspection, shallow-water pipeline NDT, thermal analysis and gas detection.</p>
+      <img src="images/projects/aquila/isaacsim_rov.jpg" alt="ROV model and ROS2 action graph in Isaac Sim" class="popup-image">
+      <p class="img-caption">fig.2) The six-thruster model beside a pipeline in Isaac Sim, with the ROV_Controller action graph.</p>
     </div>
     <ul>
-      <li>Inspection of <strong>hulls, quays and port infrastructure</strong>.</li>
-      <li><strong>Non-destructive inspection of pipelines</strong> in shallow water.</li>
-      <li>Detection of leaks and anomalies through <strong>thermal imaging</strong> and <strong>gas sensing</strong>.</li>
+      <li>Simplified ROV model with a base link and six separate motors.</li>
+      <li>Action graph that receives <strong>ROS2</strong> messages and passes them to a Python script node.</li>
+      <li>Training with <strong>reinforcement learning</strong> in <strong>NVIDIA Isaac Lab</strong>, built on this simulation.</li>
     </ul>
+
+    <h4 class="popup-section-title">Marine environment</h4>
+    <div class="popup-image-gallery">
+      <img src="images/projects/aquila/env_overview.jpg" alt="Seabed scene" class="popup-image">
+      <p class="img-caption">fig.3) Seabed scene with a pipeline, valve station, storage tank, shipwreck and coral reef.</p>
+    </div>
+    <p>
+      The seabed was modelled in <strong>Blender</strong> to give the ROV realistic structures to inspect,
+      with rust, algae and uneven ground.
+    </p>
+
+    <h4 class="popup-section-title">Photogrammetry and 3D model</h4>
+    <p>
+      The goal is to turn the images captured during a dive into a <strong>3D model</strong> of the inspected structure.
+      The IMU, depth sensor and sonar complete the camera data.
+    </p>
 
     <h4 class="popup-section-title">Hardware</h4>
-    <div class="popup-image-gallery">
-      <img src="images/projects/aquila/aquila_plan.jpg" alt="AQUILA-6 technical drawing" class="popup-image">
-      <p class="img-caption">fig.3) Technical drawing: front, top and side views with the thruster layout.</p>
-    </div>
     <ul>
-      <li><strong>Navigation:</strong> IMU, GPS and depth sensor.</li>
-      <li><strong>Perception:</strong> camera for <strong>3D map creation</strong> of the inspected structure, <strong>Blueprint Subsea M-Series sonars</strong>, LiDAR.</li>
-      <li><strong>Propulsion:</strong> six thrusters driven by <strong>ESC motor drivers</strong>.</li>
-      <li><strong>Compute:</strong> <strong>ESP32</strong> for real-time low-level control and <strong>Raspberry Pi</strong> for high-level processing.</li>
+      <li><strong>Sensors:</strong> IMU, GPS, depth sensor, camera, LiDAR, Blueprint Subsea M-Series sonars.</li>
+      <li><strong>Propulsion and compute:</strong> six thrusters with ESC drivers, ESP32 and Raspberry Pi.</li>
       <li><strong>Interfaces:</strong> PWM, CAN, UART, SPI, I²C.</li>
-      <li><strong>Mechanics:</strong> mechanical design in CAD.</li>
     </ul>
-
-    <h4 class="popup-section-title">Thruster configuration</h4>
-    <div class="popup-image-gallery">
-      <img src="images/projects/aquila/aquila_motors.png" alt="Thruster orientation" class="popup-image" style="max-height:340px">
-      <p class="img-caption">fig.4) Thruster orientation: 1–4 vectored at 45°, 5–6 vertical mid-body.</p>
-    </div>
-    <p>
-      The four corner thrusters are angled at 45°, so combining them gives surge, sway and yaw.
-      The two mid-body vertical thrusters handle heave and roll and keep the depth steady,
-      which matters when holding still in front of a structure. <strong>ArduPilot</strong> handles vehicle control and thrust mixing.
-    </p>
-
-    <h4 class="popup-section-title">Simulation &amp; AI</h4>
-    <div class="popup-image-gallery">
-      <img src="images/projects/aquila/aquila_pipeline.jpg" alt="Pipeline inspection scene" class="popup-image">
-      <p class="img-caption">fig.5) Shallow-water pipeline inspection scenario.</p>
-    </div>
-    <ul>
-      <li><strong>URDF</strong> model of the vehicle, validated in <strong>ROS2</strong>, <strong>Gazebo</strong> and <strong>RViz</strong>.</li>
-      <li>Seafloor and pipeline environment modelled in Blender and exported to USD.</li>
-      <li><strong>NVIDIA Isaac Sim</strong> for physically realistic simulation, then <strong>NVIDIA Isaac Lab</strong> to train
-      control and inspection behaviours with <strong>reinforcement learning</strong>.</li>
-    </ul>
-
-    <h4 class="popup-section-title">Software &amp; pilot HUD (Qt)</h4>
-    <p>
-      The on-board and surface software is written in <strong>C++ and Python</strong>. The pilot station is a
-      <strong>Qt 6 / C++ HUD</strong> built in Qt Creator:
-    </p>
-    <ul>
-      <li>Top banner with link status, active camera, mode, arming state and clock. It turns orange when no data arrives and red when disconnected.</li>
-      <li>Heading tape, depth ladder that follows the ROV, pitch ladder and roll indicator.</li>
-      <li>Metric mini-map with track, start point, heading cone and distance.</li>
-      <li><strong>3D view of AQUILA-6</strong> following roll, pitch and heading, with live thrust jets for the six thrusters.</li>
-      <li>HD ↔ thermal picture-in-picture, lights, camera tilt, water temperature, battery and <strong>gas alarm</strong> thresholds.</li>
-      <li>Telemetry over <strong>UDP or serial</strong> (ESP32) in a simple key=value format; GPU rendering with QOpenGLWidget at up to 60 fps.</li>
-      <li>Low-latency video: only the latest frame is kept and late frames are dropped, so the image never lags behind the vehicle.</li>
-    </ul>
-
-    <div class="popup-image-gallery">
-      <img src="images/projects/aquila/aquila_thermal.jpg" alt="Thermal and gas detection" class="popup-image">
-      <p class="img-caption">fig.6) Thermal analysis and gas detection view.</p>
-    </div>
 
     <h4 class="popup-section-title">Technologies</h4>
     <p>
-      <strong>C++</strong> · <strong>Python</strong> · <strong>Qt 6</strong> · <strong>ROS2</strong> · <strong>Gazebo</strong> · <strong>RViz</strong> ·
-      <strong>URDF</strong> · <strong>Isaac Sim / Isaac Lab</strong> · <strong>ArduPilot</strong> · <strong>ESP32</strong> ·
-      <strong>Raspberry Pi</strong> · <strong>PWM / CAN / UART / SPI / I²C</strong> · <strong>CAD</strong>
+      <strong>Isaac Sim / Isaac Lab</strong> · <strong>ROS2</strong> · <strong>Gazebo</strong> · <strong>URDF</strong> ·
+      <strong>Blender</strong> · <strong>C++</strong> · <strong>Python</strong> · <strong>ArduPilot</strong>
     </p>
-    <p><em>The project is in development; renders are concept visuals.</em></p>
   `,
 
     montir: `
@@ -137,7 +92,6 @@ window.projectDetails = {
       <li>Custom widgets drawn with <strong>QPainter</strong>: gauge, pressure chart, trajectory, arm angle, arrow indicator, KPI card.</li>
       <li>An abstract <code>DataSource</code> interface emits <code>sampleReady(Sample)</code> through signals and slots.
       A simulator generates realistic shots for demos, and a real sensor (serial, BLE…) can be added by subclassing the interface.</li>
-      <li>Shared dark theme (<code>theme.h</code>) reused in the AQUILA-6 HUD.</li>
     </ul>
 
     <h4 class="popup-section-title">Skills</h4>
